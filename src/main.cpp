@@ -1,3 +1,7 @@
+#include <iostream>
+#include <ostream>
+using namespace std;
+
 template <class T, class Compare>
 void Merge(T *arr, T *temp, int left, int middle, int right, Compare compare)
 {
@@ -68,4 +72,47 @@ void MergeSort(T *arr, int n, Compare compare)
     MergeSortRecursive(arr, temp, 0, n - 1, compare);
 
     delete[] temp;
+}
+
+struct Tag {
+    int id;
+    int key1;
+    int key2;
+    int rank;
+};
+
+bool compareByKeys(const Tag &a, const Tag &b) {
+    if (a.key1 != b.key1)
+        {
+        return a.key1 < b.key1;
+    }
+    return a.key2 < b.key2;
+}
+// pass the array and tag arrays to the function to use it
+void FirstRanking(const int *arr,Tag * tags,int size,int k) {
+    //generate tags
+    for (int i = 0; i < size; i++) {
+        tags[i].id = i;
+        tags[i].key1 = arr[i];
+        if (i+k < size) {
+            tags[i].key2 = arr[i+k];
+        }
+        else {
+            tags[i].key2 = -1;
+        }
+    }
+    MergeSort(tags, size, compareByKeys);
+
+    int current_rank = 0;
+    tags[0].rank = current_rank;
+    for (int i = 1; i < size; i++) {
+        if (tags[i-1].key1!= tags[i].key1 || tags[i-1].key2 != tags[i].key2) {
+            current_rank++;
+        }
+        tags[i].rank = current_rank;
+    }
+}
+
+int main() {
+    return 0;
 }
