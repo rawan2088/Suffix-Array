@@ -113,6 +113,19 @@ void FirstRanking(const int *arr,Tag * tags,int size,int k) {
     }
 }
 
+bool compareByIds(const Tag &tag_a, const Tag &tag_b) {
+    return tag_a.id < tag_b.id;
+}
+
+void secondRanking(int *arr, Tag *tags, int size) {
+    MergeSort(tags, size, compareByIds);
+
+    //copy the ranks back into the array
+    for (int i = 0; i < size; i++) {
+        arr[i] = tags[i].rank;
+    }
+}
+
 int main() {
     return 0;
 }
